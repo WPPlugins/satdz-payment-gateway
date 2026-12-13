@@ -1,0 +1,75 @@
+=== SATDZ Payment Gateway for WooCommerce ===
+Contributors: diegozanquin
+Tags: payments, infinitepay, pix, credit card, woocommerce
+Requires at least: 6.0
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.4.2
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+Accept Pix and credit card payments through the hosted InfinitePay checkout with server-side payment confirmation.
+
+== Description ==
+
+An independent, unofficial integration with InfinitePay for Brazilian WooCommerce stores. Maintained by Diego ZANQUIN, with credit to Flavio for the original code.
+
+* Hosted checkout for Pix and credit cards.
+* Server-side payment confirmation and webhook handling.
+* Optional Pix discount on merchandise only, excluding shipping and additional fees.
+* Optional delivery address settings and checkout prefill.
+* Setup guides for the InfiniteTag and API key.
+
+An InfinitePay account is required. Provider fees and terms apply. Card billing address requirements are controlled by InfinitePay. The plugin does not collect card data.
+
+== External services ==
+
+The plugin connects to https://api.checkout.infinitepay.io when a merchant creates or verifies a payment. Requests to /links include merchant identifier, order reference, items, amounts, return and webhook URLs, available customer name, email and phone, and optionally the delivery address. Requests to /payment_check include order and transaction identifiers and the link slug. An API key, if configured, authenticates requests. The shopper is redirected to the hosted checkout at https://checkout.infinitepay.io. InfinitePay may send payment notifications back to the store.
+
+Service documentation: https://www.infinitepay.io/checkout-documentacao
+Provider: CloudWalk Instituição de Pagamento e Serviços Ltda. (InfinitePay).
+Terms of use: https://www.infinitepay.io/legal/termos-de-uso
+Privacy notice: https://www.infinitepay.io/legal/aviso-de-privacidade
+Merchant affiliation agreement: https://www.infinitepay.io/legal/contrato-de-afiliacao
+
+Merchants should disclose this data sharing in their privacy policy. Advanced options require an API key. Never publish credentials.
+
+== Installation ==
+
+1. Install and activate this plugin with WooCommerce active.
+2. Open WooCommerce > Settings > Payments > InfinitePay.
+3. Enter your InfiniteTag without the dollar sign and configure the optional API key.
+4. Test checkout, payment confirmation, and reconciliation before enabling for customers.
+
+Do not activate this edition alongside the GitHub edition. Version 1.4.1 uses a new payment method identifier; configure the gateway again after replacing the old edition. Existing payment references are read for compatibility. Do not switch editions while payments are in flight without testing and reconciling them.
+
+== Frequently Asked Questions ==
+
+= Can I remove the card billing address? =
+
+No. The delivery address option does not control mandatory card billing fields.
+
+= How are updates delivered? =
+
+Through WordPress.org after approval. This edition has no external updater.
+
+== Screenshots ==
+
+1. Enable InfinitePay and configure the merchant InfiniteTag.
+2. Create an API key in the InfinitePay account.
+3. Enter the optional API key and configure delivery address preferences.
+4. Configure Pix discounts, payment link validity and debug logs.
+5. Hosted checkout with Pix and credit card payment options.
+6. Payment confirmation and return to the store.
+
+== Changelog ==
+
+= 1.4.2 =
+* Fixed the WooCommerce Blocks include path after the prefix changes. The payment logic is unchanged from 1.4.1. Requires activation and integration tests before resubmission.
+
+= 1.4.1 =
+* WordPress.org review: added maintainer contributor, direct external service terms and privacy links, and unique prefixes for declarations, gateway ID, new metadata, script handles, transients and transaction reservations. Retained legacy payment reference reads and callbacks for existing orders. Requires fresh integration and Plugin Check tests before resubmission.
+
+= 1.4.0 =
+* Candidate for WordPress.org review. Removed external updater, adapted plugin name and text domain, documented external service and corrected translation and input handling findings. Payment locks and token-based callback authentication retained. Basic Pix and credit card payments, return to store and order confirmation tested on WordPress 7.2 with PHP 8.5. Pix discount displayed correctly without shipping; separate shipping-inclusive reconciliation test and final Plugin Check remain pending.
+
